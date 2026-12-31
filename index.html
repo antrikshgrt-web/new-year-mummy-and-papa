@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027, Mom and Dad</title>
+<meta name="claude:search" content="A New Year 2027 greeting page for Mom and Dad. It has loving messages of thanks and support and a button that releases sky lanterns over a night sky.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d2150;--ink:#fff6e6;--soft:#c9c8ee;--gold:#ffc766;--rose:#ff8fa3;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.7 Nunito,system-ui,sans-serif;text-align:center}
+main{max-width:38rem;margin:auto;padding:0 1.5rem;position:relative;z-index:1}
+header{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 1rem}
+h1{font-size:clamp(2.6rem,11vw,4.6rem)}
+h2{font-size:1.8rem;color:var(--gold)}
+section{padding:3rem 0;border-top:1px solid #ffffff26}
+button{font:700 1.1rem Nunito,sans-serif;background:var(--gold);color:#2a1c05;border:0;border-radius:3rem;padding:.9rem 1.8rem;margin-top:1.5rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+.heart{color:var(--rose);font-size:2.5rem}
+.lantern{position:fixed;bottom:-70px;width:34px;height:46px;border-radius:45% 45% 25% 25%;background:linear-gradient(#ffb347,#ffe29a);box-shadow:0 0 28px #ffb347;animation:rise linear forwards;pointer-events:none}
+@keyframes rise{to{transform:translate(30px,-120vh)}}
+@media (prefers-reduced-motion:reduce){.lantern{animation:none;bottom:auto;top:8%}}
+[hidden]{display:none!important}
+section:first-of-type{border-top:0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="heart" aria-hidden="true">♥</div>
+<h1>Happy New Year, Mom and Dad</h1>
+<p>Welcome, 2027. Before anything else, I want to wish the two people who gave me everything.</p>
+<button id="go">Open your surprise</button>
+<p id="note" role="status"></p>
+</header>
+<section>
+<h2>To my Mom</h2>
+<p>You notice when I’m tired before I say a word. Your care has been my comfort on every hard day. This year, I hope you rest more, laugh louder and put yourself first sometimes.</p>
+<p>Mom, if I had a thousand new years, I would still wish for you in every single one. You are my first home, my safest place and the heart of our family. The whole sky full of lanterns could not shine like your love.</p>
+</section>
+<section>
+<h2>To my Dad</h2>
+<p>You carried worries quietly so that I could dream freely. Your strength taught me to stand up again. This year, I hope you feel as proud and supported as you have made me feel.</p>
+<p>Dad, you are my first hero, and you never needed a cape. You are the mountain I lean on and the roof over every storm. If I become even half as strong as you, I will have done something wonderful.</p>
+</section>
+<section>
+<h2>Thank you</h2>
+<p>For the meals, the patience, the sacrifices I saw and the many I never did. For believing in me when I found it hard to believe in myself.</p>
+<p>I may not say it often enough: I love you both.</p>
+<p>If I wrote thank you on every star in the sky, I would run out of stars before I ran out of reasons.</p>
+</section>
+<section>
+<h2>My promise for 2027</h2>
+<p>I will call, listen and make time. You have always stood behind me, and I want to stand beside you, in happy days and difficult ones.</p>
+<p>May our home be full of health, peace and togetherness. Happy New Year!</p>
+<p>With all my love,<br>Avi</p>
+<p>In this life and every life after, I would choose you both as my parents, again and again.</p>
+</section>
+</main>
+<script>
+var secs=document.querySelectorAll('section'),head=document.querySelector('header'),btn=document.getElementById('go');
+secs.forEach(function(x){x.hidden=true});
+btn.onclick=function(){
+  btn.disabled=true;
+  for(var n=0;n<10;n++){
+    var l=document.createElement('div');l.className='lantern';
+    l.style.left=Math.random()*90+'vw';
+    l.style.animationDuration=3+Math.random()*3+'s';
+    document.body.appendChild(l);
+    setTimeout(function(e){e.remove()},6500,l);
+  }
+  setTimeout(function(){
+    head.hidden=true;
+    secs.forEach(function(x){x.hidden=false});
+    window.scrollTo(0,0);
+  },1800);
+};
+</script>
+</body>
+</html>
